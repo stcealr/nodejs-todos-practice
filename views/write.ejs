@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title><%= post ? '게시물 수정' : '새 글 작성' %></title>
+</head>
+<body>
+    <h1><%= post ? '게시물 수정' : '새 글 작성' %></h1>
+    
+    <form action="<%= post ? '/edit/' + post.id : '/write' %>" method="POST">
+        <div>
+            <label for="title">제목:</label>
+            <input type="text" id="title" name="title" required value="<%= post ? post.title : '' %>" style="width: 80%;">
+        </div>
+        <div style="margin-top: 10px;">
+            <label for="content">내용:</label>
+            <textarea id="content" name="content" required rows="15" style="width: 80%;"><%= post ? post.content : '' %></textarea>
+        </div>
+        <button type="submit"><%= post ? '수정 완료' : '작성 완료' %></button>
+        <a href="<%= post ? '/post/' + post.id : '/' %>">취소</a>
+    </form>
+</body>
+</html>

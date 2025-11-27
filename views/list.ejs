@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>자유/공지 게시판</title>
+</head>
+<body>
+    <h1>자유/공지 게시판</h1>
+    <a href="/write">새 글 작성</a>
+    
+    <form action="/" method="GET" style="margin: 10px 0;">
+        <input type="text" name="search" placeholder="제목 검색" value="<%= search %>">
+        <button type="submit">검색</button>
+        <% if (search) { %>
+            <a href="/">검색 취소</a>
+        <% } %>
+    </form>
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>제목</th>
+                <th>작성일</th>
+                <th>조회수</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% posts.forEach(post => { %>
+                <tr>
+                    <td><%= post.id %></td>
+                    <td>
+                        <a href="/post/<%= post.id %>"><%= post.title %></a>
+                    </td>
+                    <td><%= new Date(post.created_at).toLocaleDateString() %></td>
+                    <td><%= post.views %></td>
+                </tr>
+            <% }) %>
+            <% if (posts.length === 0) { %>
+                <tr>
+                    <td colspan="4" style="text-align: center;">게시물이 없습니다.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <% for (let i = 1; i <= totalPages; i++) { %>  <% 
+                let pageUrl = "/?page=" + i;
+                if (search) {
+                    pageUrl += "&search=" + search;
+                }
+                let linkStyle = `margin: 0 5px; font-weight: ${(i === currentPage) ? 'bold' : 'normal'};`;
+            %>
+            <a 
+                href="<%= pageUrl %>" 
+                style="<%= linkStyle %>" 
+            >
+                <%= i %>
+            </a>
+        <% } %>  </div>
+</body>
+</html>
